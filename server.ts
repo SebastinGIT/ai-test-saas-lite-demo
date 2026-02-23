@@ -1,8 +1,8 @@
 import express from 'express';
 import cors from 'cors';
-import { chromium } from 'playwright';
 import { generateSteps } from './ai/agent';
 import { executeSteps } from './ai/executor';
+import { chromium, firefox, webkit } from 'playwright';
 
 const app = express();
 
@@ -11,35 +11,54 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.post('/run-test', async (req, res) => {
-  const { prompt } = req.body;
+  const { prompt, browser } = req.body;
 
-  const browser = await chromium.launch({ headless: false });
-  const page = await browser.newPage({
-    baseURL: 'https://practicetestautomation.com'
-  });
+  let browserInstance;
 
   try {
+    // Browser selection logic
+    if (browser === 'firefox') {
+      browserInstance = await firefox.launch({ headless: false });
+
+    } else if (browser === 'webkit') {
+      browserInstance = await webkit.launch({ headless: false });
+
+    } else if (browser === 'edge') {
+      // EDGE SUPPORT
+      browserInstance = await chromium.launch({
+        headless: false,
+        channel: 'msedge'
+      });
+
+    } else {
+      // default chromium
+      browserInstance = await chromium.launch({ headless: false });
+    }
+
+    // Create page with baseURL
+    const page = await browserInstance.newPage({
+      baseURL: 'https://practicetestautomation.com'
+    });
+
     const steps = await generateSteps(prompt);
 
     await executeSteps(page, steps);
 
-    const screenshotPath = 'reports/result.png';
-    await page.screenshot({ path: screenshotPath });
-
-    await browser.close();
+    await page.screenshot({ path: 'reports/result.png' });
 
     res.json({
       status: 'passed',
-      screenshot: screenshotPath
+      screenshot: 'reports/result.png'
     });
 
   } catch (err: any) {
-    await browser.close();
-
     res.json({
       status: 'failed',
       error: err.message
     });
+
+  } finally {
+    if (browserInstance) await browserInstance.close();
   }
 });
 

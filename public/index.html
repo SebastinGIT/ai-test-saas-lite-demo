@@ -24,7 +24,7 @@
 
     /* ---------- CARD ---------- */
     .card {
-      width: 520px;
+      width: 720px;
       background: white;
       padding: 30px;
       border-radius: 18px;
@@ -56,6 +56,28 @@
     }
 
     input:focus {
+      border-color: #5f27cd;
+      box-shadow: 0 0 6px rgba(95, 39, 205, 0.4);
+    }
+
+    /* ---------- SELECT ---------- */
+    .select-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    select {
+      flex: 1;
+      padding: 8px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    select:focus {
       border-color: #5f27cd;
       box-shadow: 0 0 6px rgba(95, 39, 205, 0.4);
     }
@@ -114,6 +136,12 @@
             id="prompt"
             placeholder="Example: Login with valid user"
     />
+    <select id="browser">
+      <option value="chromium">Chrome</option>
+      <option value="firefox">Firefox</option>
+      <option value="edge">Edge</option>
+      <option value="webkit">WebKit (Safari)</option>
+    </select>
     <button onclick="run()">Run</button>
   </div>
 
