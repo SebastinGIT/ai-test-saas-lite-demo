@@ -1,7 +1,7 @@
 export async function generateSteps(requirement: string): Promise<string[]> {
 
   const prompt = `Return ONLY valid JSON array of steps.
-Example: ["goto login","type username","type password","click login"]
+Example: ["goto login","type username","type password","click login","enter email"]
 Requirement: ${requirement}`;
 
   const res = await fetch('http://localhost:11434/api/generate', {
