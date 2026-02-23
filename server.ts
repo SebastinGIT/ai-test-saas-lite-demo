@@ -10,45 +10,61 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
-app.post('/run-test', async (req, res) => {
-  const { prompt, browser } = req.body;
+const BASE_URL = 'https://practicetestautomation.com';
 
-  let browserInstance;
+async function runTest(browserName: string, headless: boolean, steps: string[]) {
+  let browser;
+
+  if (browserName === 'firefox')
+    browser = await firefox.launch({ headless });
+
+  else if (browserName === 'webkit')
+    browser = await webkit.launch({ headless });
+
+  else if (browserName === 'edge')
+    browser = await chromium.launch({ headless, channel: 'msedge' });
+
+  else
+    browser = await chromium.launch({ headless });
+
+  const page = await browser.newPage({ baseURL: BASE_URL });
+
+  await executeSteps(page, steps);
+
+  const path = `reports/${browserName}.png`;
+  await page.screenshot({ path });
+
+  await browser.close();
+
+  return path;
+}
+
+app.post('/run-test', async (req, res) => {
+  const { prompt, browser, headless } = req.body;
 
   try {
-    // Browser selection logic
-    if (browser === 'firefox') {
-      browserInstance = await firefox.launch({ headless: false });
-
-    } else if (browser === 'webkit') {
-      browserInstance = await webkit.launch({ headless: false });
-
-    } else if (browser === 'edge') {
-      // EDGE SUPPORT
-      browserInstance = await chromium.launch({
-        headless: false,
-        channel: 'msedge'
-      });
-
-    } else {
-      // default chromium
-      browserInstance = await chromium.launch({ headless: false });
-    }
-
-    // Create page with baseURL
-    const page = await browserInstance.newPage({
-      baseURL: 'https://practicetestautomation.com'
-    });
-
     const steps = await generateSteps(prompt);
 
-    await executeSteps(page, steps);
+    // RUN ALL BROWSERS
+    if (browser === 'all') {
+      const browsers = ['chromium', 'firefox', 'webkit', 'edge'];
 
-    await page.screenshot({ path: 'reports/result.png' });
+      const results = await Promise.all(
+        browsers.map(b => runTest(b, headless, steps))
+      );
+
+      return res.json({
+        status: 'passed',
+        screenshots: results
+      });
+    }
+
+    // SINGLE BROWSER
+    const result = await runTest(browser || 'chromium', headless, steps);
 
     res.json({
       status: 'passed',
-      screenshot: 'reports/result.png'
+      screenshot: result
     });
 
   } catch (err: any) {
@@ -56,9 +72,6 @@ app.post('/run-test', async (req, res) => {
       status: 'failed',
       error: err.message
     });
-
-  } finally {
-    if (browserInstance) await browserInstance.close();
   }
 });
 
