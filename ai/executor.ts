@@ -25,8 +25,10 @@ export async function executeSteps(page: Page, steps: string[]) {
   ];
 
   for (const step of steps) {
-    const text = step.toLowerCase();
-    console.log('STEP →', text);
+      if (typeof step !== 'string') continue;
+      if (step.trim().length < 3) continue;
+          const text = step.toLowerCase();
+          console.log('STEP →', text);
 
     for (const item of actions) {
       if (item.keys.some(k => text.includes(k))) {
@@ -35,4 +37,5 @@ export async function executeSteps(page: Page, steps: string[]) {
       }
     }
   }
+  console.log('Test execution completed');
 }
