@@ -17,11 +17,12 @@ export async function executeSteps(page: Page, steps: string[]) {
     },
     {
       keys: ['login', 'click'],
-      action: async () => {
-        await page.click('#submit');
-        await page.waitForLoadState('networkidle');
-      }
-    }
+      action: async () => await page.click('#submit')
+    },
+    {
+        keys: ['logout'],
+        action: async () => await page.getByText('Log out').click()
+    },
   ];
 
   for (const step of steps) {
