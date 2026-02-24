@@ -7,6 +7,9 @@ Type what you want → AI creates steps → Playwright runs the browser automati
 Example:
 Login with valid user
 
+
+![Demo](assets/demo.gif)
+
 ---
 
 ## ✨ Features
