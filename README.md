@@ -1,5 +1,13 @@
 # 🚀 AI Playwright Test Generator (AI Automation Starter Template)
 
+Download Link : https://github.com/SebastinGIT/AI_SaaS/releases/latest
+
+Buy full template : https://sabasebastin.gumroad.com/l/AI
+
+![Node](https://img.shields.io/badge/node-18+-green)
+![Playwright](https://img.shields.io/badge/playwright-supported-blue)
+![License](https://img.shields.io/badge/license-MIT-purple)
+
 Generate browser automation tests using plain English prompts.
 
 Type what you want → AI creates steps → Playwright runs the browser automatically.
