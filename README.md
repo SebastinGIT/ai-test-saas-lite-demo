@@ -16,7 +16,7 @@ Example:
 Login with valid user
 
 
-![Demo](assets/demo.gif)
+![Demo](demo.gif)
 
 ---
 
