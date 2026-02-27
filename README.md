@@ -1,7 +1,5 @@
 # 🚀 AI Playwright Test Generator (AI Automation Starter Template)
 
-Download Link : https://github.com/SebastinGIT/AI_SaaS/releases/latest
-
 Buy full template : https://sabasebastin.gumroad.com/l/AI
 
 ![Node](https://img.shields.io/badge/node-18+-green)
